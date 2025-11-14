@@ -1,0 +1,11 @@
+FROM node:lts-alpine
+
+WORKDIR "/app"
+
+COPY ./package.json ./
+RUN npm install
+
+# WE DON'T NEED IT SINCE docker-compose.yml DOES IT
+COPY ./ ./ 
+
+CMD ["npm", "run", "start"]
